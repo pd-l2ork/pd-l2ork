@@ -917,12 +917,13 @@ $(gem_src)/Gem.dll: gem_prep
 	$(MAKE) $(GEM_MAKEFLAGS) -C $(gem_src)
 
 $(gem_src)/Gem.pd_linux: gem_prep
-	test -s $(gem_src)/Gem.pd_linux || \
+	test -s $(gem_src)/Gem.pd_linux || { \
 		cd $(gem_src) && ./configure \
 			CXXFLAGS="-DHAVE_S_STUFF_H $(CFLAGS_ADD)" \
 			--prefix=$(prefix) \
 			--with-pd=$(pd_src) \
-			--host=$(shell uname -m)-pc-linux-gnu
+			--host=$(shell uname -m)-pc-linux-gnu; \
+	}
 	$(MAKE) $(GEM_MAKEFLAGS) -C $(gem_src)
 
 # Mac: This is still a bit experimental. At present, many of the window
